@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Default run settings. Use:  dotnet test -s playwright.runsettings
+  Override on the command line, e.g. headed Edge:
+    dotnet test -s playwright.runsettings [extra: Playwright.LaunchOptions.Headless=false Playwright.LaunchOptions.Channel=msedge, after a double-dash]
+-->
+<RunSettings>
+  <Playwright>
+    <BrowserName>chromium</BrowserName>
+    <LaunchOptions>
+      <Headless>true</Headless>
+    </LaunchOptions>
+  </Playwright>
+  <NUnit>
+    <NumberOfTestWorkers>2</NumberOfTestWorkers>
+  </NUnit>
+  <RunConfiguration>
+    <EnvironmentVariables>
+      <!-- Set to "on" to always keep traces, "retain-on-failure" (default) or "off" -->
+      <PW_TRACE>retain-on-failure</PW_TRACE>
+    </EnvironmentVariables>
+  </RunConfiguration>
+</RunSettings>
