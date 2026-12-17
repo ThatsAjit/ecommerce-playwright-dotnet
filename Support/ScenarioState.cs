@@ -24,6 +24,8 @@ public class ScenarioState
     public string? CatalogCardName { get; set; }
     public string? CatalogCardPrice { get; set; }
     public string? LastAlert { get; set; }
+    /// <summary>Username registered by "I sign up as a new user" in this scenario.</summary>
+    public string? Username { get; set; }
     public string? CartTotal { get; set; }
 
     public int ExpectedCartTotal => AddedProducts.Values.Sum(int.Parse);
