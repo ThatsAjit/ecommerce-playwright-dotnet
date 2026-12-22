@@ -19,7 +19,7 @@ Known app quirk: the store's Previous button is off by one (after Next then
 Previous the page starts at the second product, not the first), so the pagination
 scenario only asserts that Previous moves away from the second page.
 
-## Features and scenarios (21)
+## Features and scenarios (28)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -43,6 +43,13 @@ scenario only asserts that Previous moves away from the second page.
 | account | Logging in as an unknown user is rejected |
 | account | Logging out brings back the Log in link |
 | account | The contact form thanks the sender |
+| storefront (`@storefront`) | The category menu lists phones, laptops and monitors |
+| storefront | The carousel rotates through three slides |
+| storefront | A visitor sees the full navigation bar |
+| storefront | The footer shows the shop's story and contact details |
+| storefront | The About us link opens the video modal |
+| storefront | An empty cart still shows its column headings |
+| storefront | The Home link leads from a product back to the catalog |
 
 ## Running
 
