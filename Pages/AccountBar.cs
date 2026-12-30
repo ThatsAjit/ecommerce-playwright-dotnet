@@ -75,4 +75,54 @@ public class AccountBar : BasePage
         await Page.Locator("#message-text").FillAsync(message);
         await ContactModal.Locator("button.btn-primary").ClickAsync();
     }
+
+    /// <summary>The link or button that opens a pop-up form, by the name used in the feature files.</summary>
+    private ILocator Opener(string form) => form switch
+    {
+        "Sign up" => SignUpLink,
+        "Log in" => LogInLink,
+        "Contact" => Page.Locator("a[data-target='#exampleModal']"),
+        "Place order" => Page.Locator("button[data-target='#orderModal']"),
+        _ => throw new ArgumentException($"Unknown form: {form}")
+    };
+
+    public ILocator Form(string form) => form switch
+    {
+        "Sign up" => SignUpModal,
+        "Log in" => LogInModal,
+        "Contact" => ContactModal,
+        "Place order" => Page.Locator("#orderModal"),
+        _ => throw new ArgumentException($"Unknown form: {form}")
+    };
+
+    /// <summary>Opens a pop-up form and waits until its fade-in has finished, so its buttons can be clicked.</summary>
+    public async Task OpenFormAsync(string form)
+    {
+        await WaitForNoOpenModalAsync();
+        await Opener(form).ClickAsync();
+        await Expect(Form(form)).ToBeVisibleAsync();
+        await Expect(Form(form)).ToHaveCSSAsync("opacity", "1");
+    }
+
+    public ILocator FormTitle(string form) => Form(form).Locator(".modal-title");
+
+    /// <summary>The labels of the form's input fields, in order. The order form's running total is not an input.</summary>
+    public async Task<List<string>> FormLabelsAsync(string form)
+    {
+        var labels = await Form(form).Locator("label").AllInnerTextsAsync();
+        return labels.Select(l => l.Trim()).Where(l => l.Length > 0 && !l.StartsWith("Total")).ToList();
+    }
+
+    /// <summary>Presses the form's main button without filling anything in. The alert is captured by the hooks.</summary>
+    public async Task SubmitFormBlankAsync(string form)
+    {
+        await Form(form).Locator("button.btn-primary").ClickAsync();
+    }
+
+    /// <summary>Closes the form with the Close button in its footer.</summary>
+    public async Task CloseFormAsync(string form)
+    {
+        await Form(form).Locator(".modal-footer button.btn-secondary").ClickAsync();
+        await Expect(Form(form)).ToBeHiddenAsync();
+    }
 }

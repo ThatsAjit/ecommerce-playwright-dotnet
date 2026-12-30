@@ -19,7 +19,7 @@ Known app quirk: the store's Previous button is off by one (after Next then
 Previous the page starts at the second product, not the first), so the pagination
 scenario only asserts that Previous moves away from the second page.
 
-## Features and scenarios (28)
+## Features and scenarios (38)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -50,6 +50,14 @@ scenario only asserts that Previous moves away from the second page.
 | storefront | The About us link opens the video modal |
 | storefront | An empty cart still shows its column headings |
 | storefront | The Home link leads from a product back to the catalog |
+| forms (`@forms`) | The Sign up form asks for a username and a password |
+| forms | The Log in form asks for a username and a password |
+| forms | The Contact form asks for an e-mail, a name and a message |
+| forms | The Place order form asks for the buyer and card details |
+| forms | Signing up with a blank form is rejected |
+| forms | Logging in with a blank form is rejected |
+| forms | The <form> form closes with its Close button |
+| forms | The cart is empty again after a completed purchase |
 
 ## Running
 
